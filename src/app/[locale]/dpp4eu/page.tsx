@@ -7,12 +7,13 @@ import {
   dpp4eu2027 as conf, dppPillars, dppThemes, dppKeyDates, dppDays, dppAudience, dppPartnerGroups,
   dppLogos, dppProjects2026, dppCommittee, dppEditions, dppPhotos2025, dppPhotos2026,
 } from "@/content/dpp4eu";
+import { EcosystemDiagram } from "./EcosystemDiagram";
 
 // Page-local copy (EN/FR). All styling is scoped to this page through Tailwind utilities: no global CSS or JS changes.
 const L = {
   en: {
     metaTitle: "DPP4EU 2027 – European Conference on Digital Product Passports",
-    metaDesc: "DPP4EU 2027, 11–12 June 2027 at the Albert Borschette Conference Centre, Brussels. Connecting European research, industry and policymakers to accelerate the development and implementation of Digital Product Passports.",
+    metaDesc: "DPP4EU 2027, 10–11 June 2027 at the Albert Borschette Conference Centre, Brussels. Connecting European research, industry and policymakers to accelerate the development and implementation of Digital Product Passports.",
     subnav: [["about", "About"], ["themes", "Themes"], ["call", "Call for contributions"], ["programme", "Programme"], ["register", "Registration"], ["venue", "Practical information"], ["editions", "Previous editions"]],
     eyebrow: "Third edition · a DigiPass:Europe conference series",
     subtitle: "European Conference on Digital Product Passports",
@@ -37,7 +38,7 @@ const L = {
     projNote: "research, innovation and industry initiatives that presented or co-organised sessions in 2026, as listed in the conference programme.",
     committee: "Organising committee",
     regEyebrow: "Registration", regTitle: "Attend in person or online", members: "DigiPass:Europe members", nonMembers: "Non-members", online: "Online participation",
-    regText: "In-person fee for the two conference days, 11–12 June 2027; online participation is free. Registration opens 15 May 2027 through the DigiPass:Europe platform.",
+    regText: "In-person fee for the two conference days, 10–11 June 2027; online participation is free. Registration opens 15 May 2027 through the DigiPass:Europe platform.",
     becomeMember: "Become a member",
     partEyebrow: "Sponsorship and partnership", partTitle: "Support Europe's DPP conference",
     partText: "Opportunities for organisations, projects and initiatives to co-organise a session or satellite meeting, or to sponsor.", contactOrg: "Contact the organisers",
@@ -53,7 +54,7 @@ const L = {
   },
   fr: {
     metaTitle: "DPP4EU 2027 – Conférence européenne sur les passeports numériques de produits",
-    metaDesc: "DPP4EU 2027, 11–12 juin 2027 au Centre de conférences Albert Borschette, Bruxelles. Relier la recherche, l’industrie et les décideurs européens pour accélérer le développement et la mise en œuvre des passeports numériques de produits.",
+    metaDesc: "DPP4EU 2027, 10–11 juin 2027 au Centre de conférences Albert Borschette, Bruxelles. Relier la recherche, l’industrie et les décideurs européens pour accélérer le développement et la mise en œuvre des passeports numériques de produits.",
     subnav: [["about", "À propos"], ["themes", "Thèmes"], ["call", "Appel à contributions"], ["programme", "Programme"], ["register", "Inscription"], ["venue", "Informations pratiques"], ["editions", "Éditions précédentes"]],
     eyebrow: "Troisième édition · une série de conférences DigiPass:Europe",
     subtitle: "Conférence européenne sur les passeports numériques de produits",
@@ -78,7 +79,7 @@ const L = {
     projNote: "initiatives de recherche, d’innovation et industrielles ayant présenté ou co-organisé des sessions en 2026, selon le programme de la conférence.",
     committee: "Comité d’organisation",
     regEyebrow: "Inscription", regTitle: "Participer sur place ou en ligne", members: "Membres DigiPass:Europe", nonMembers: "Non-membres", online: "Participation en ligne",
-    regText: "Tarif sur place pour les deux journées, 11–12 juin 2027 ; la participation en ligne est gratuite. Inscriptions ouvertes le 15 mai 2027 via la plateforme DigiPass:Europe.",
+    regText: "Tarif sur place pour les deux journées, 10–11 juin 2027 ; la participation en ligne est gratuite. Inscriptions ouvertes le 15 mai 2027 via la plateforme DigiPass:Europe.",
     becomeMember: "Devenir membre",
     partEyebrow: "Parrainage et partenariat", partTitle: "Soutenir la conférence européenne sur le DPP",
     partText: "Possibilités pour les organisations, projets et initiatives de co-organiser une session ou une réunion satellite, ou de parrainer l’événement.", contactOrg: "Contacter les organisateurs",
@@ -130,8 +131,6 @@ const Gallery = ({ photos, locale }: { photos: { src: string; alt: { en: string;
   </ul>
 );
 
-const NODES: [number, number][] = [[120, 110], [410, 96], [450, 300], [330, 420], [110, 360], [70, 220]];
-
 export default async function Dpp4euPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -182,6 +181,9 @@ export default async function Dpp4euPage({ params }: { params: Promise<{ locale:
       <header className="relative overflow-hidden bg-[#071a3d] text-white">
         <div className="container-x grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
+            <div className="mb-8 inline-block rounded-lg bg-white px-5 py-4">
+              <Image src="/dpp4eu/logos/dpp4eu.png" alt="DPP4EU" width={1687} height={654} preload sizes="260px" className="h-auto w-52 sm:w-64" />
+            </div>
             <p className="text-[15px] font-semibold text-[#7fdcef]">{c.eyebrow}</p>
             <h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-7xl">DPP4EU <span className="text-[#39c6e3]">2027</span></h1>
             <p className="mt-4 text-2xl font-semibold sm:text-3xl">{c.subtitle}</p>
@@ -197,19 +199,8 @@ export default async function Dpp4euPage({ params }: { params: Promise<{ locale:
               <li><p className="text-xl font-semibold">{c.third}</p><p className="text-sm text-[#9fb2d3]">{c.after}</p></li>
             </ul>
           </div>
-          <div className="hidden lg:col-span-5 lg:block">
-            <svg viewBox="0 0 520 480" className="w-full" aria-hidden="true">
-              <circle cx="260" cy="240" r="200" fill="none" stroke="#1f3a6b" />
-              <circle cx="260" cy="240" r="140" fill="none" stroke="#1f3a6b" strokeDasharray="3 6" />
-              <g stroke="#2c4a80" strokeWidth="1.5">
-                {NODES.map(([x, y]) => <line key={`l${x}`} x1="260" y1="240" x2={x} y2={y} />)}
-              </g>
-              <g fill="#0c2552" stroke="#39c6e3" strokeWidth="1.5">
-                {NODES.map(([x, y]) => <rect key={`r${x}`} x={x - 22} y={y - 22} width="44" height="44" rx="8" />)}
-              </g>
-              <circle cx="260" cy="240" r="58" fill="#0b2b5c" stroke="#39c6e3" strokeWidth="2" />
-              <text x="260" y="248" textAnchor="middle" fill="#fff" fontSize="22" fontWeight="700">DPP</text>
-            </svg>
+          <div className="mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none">
+            <EcosystemDiagram locale={locale} />
           </div>
         </div>
       </header>

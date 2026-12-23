@@ -4,9 +4,9 @@ import type { Localized } from "./types";
 // Facts confirmed by the organisers (December 2026). Previous-edition facts come from digipassforum.eu.
 
 export const dpp4eu2027 = {
-  startDate: "2027-06-11",
-  endDate: "2027-06-12",
-  dates: { en: "11–12 June 2027", fr: "11–12 juin 2027" } as Localized,
+  startDate: "2027-06-10",
+  endDate: "2027-06-11",
+  dates: { en: "10–11 June 2027", fr: "10–11 juin 2027" } as Localized,
   venue: {
     name: "Albert Borschette Conference Centre (CCAB)",
     street: "Rue Froissart 36",
@@ -40,16 +40,16 @@ export const dppThemes: { t: Localized; d: Localized }[] = [
 ];
 
 export const dppKeyDates: { t: Localized; v: Localized }[] = [
-  { t: { en: "Call for abstracts opens", fr: "Ouverture de l’appel à résumés" }, v: { en: "1 January 2027", fr: "1er janvier 2027" } },
+  { t: { en: "Call for abstracts opens", fr: "Ouverture de l’appel à résumés" }, v: { en: "15 January 2027", fr: "15 janvier 2027" } },
   { t: { en: "Abstract submission deadline", fr: "Date limite de soumission des résumés" }, v: { en: "30 April 2027", fr: "30 avril 2027" } },
   { t: { en: "Notification of acceptance", fr: "Notification d’acceptation" }, v: { en: "15 May 2027", fr: "15 mai 2027" } },
   { t: { en: "Registration opens", fr: "Ouverture des inscriptions" }, v: { en: "15 May 2027", fr: "15 mai 2027" } },
-  { t: { en: "Conference", fr: "Conférence" }, v: { en: "11–12 June 2027", fr: "11–12 juin 2027" } },
+  { t: { en: "Conference", fr: "Conférence" }, v: { en: "10–11 June 2027", fr: "10–11 juin 2027" } },
 ];
 
 export const dppDays: { k: Localized; t: Localized }[] = [
-  { k: { en: "Day 1 · 11 June 2027", fr: "Jour 1 · 11 juin 2027" }, t: { en: "Opening and thematic sessions", fr: "Ouverture et sessions thématiques" } },
-  { k: { en: "Day 2 · 12 June 2027", fr: "Jour 2 · 12 juin 2027" }, t: { en: "Thematic sessions and conclusions", fr: "Sessions thématiques et conclusions" } },
+  { k: { en: "Day 1 · 10 June 2027", fr: "Jour 1 · 10 juin 2027" }, t: { en: "Opening and thematic sessions", fr: "Ouverture et sessions thématiques" } },
+  { k: { en: "Day 2 · 11 June 2027", fr: "Jour 2 · 11 juin 2027" }, t: { en: "Thematic sessions and conclusions", fr: "Sessions thématiques et conclusions" } },
 ];
 
 export const dppAudience: { t: Localized; d: Localized }[] = [
