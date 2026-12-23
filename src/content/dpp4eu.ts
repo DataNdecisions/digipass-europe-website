@@ -40,7 +40,7 @@ export const dppThemes: { t: Localized; d: Localized }[] = [
 ];
 
 export const dppKeyDates: { t: Localized; v: Localized }[] = [
-  { t: { en: "Call for abstracts opens", fr: "Ouverture de l’appel à résumés" }, v: { en: "15 June 2025", fr: "15 juin 2025" } },
+  { t: { en: "Call for abstracts opens", fr: "Ouverture de l’appel à résumés" }, v: { en: "15 January 2027", fr: "15 janvier 2027" } },
   { t: { en: "Abstract submission deadline", fr: "Date limite de soumission des résumés" }, v: { en: "30 April 2027", fr: "30 avril 2027" } },
   { t: { en: "Notification of acceptance", fr: "Notification d’acceptation" }, v: { en: "15 May 2027", fr: "15 mai 2027" } },
   { t: { en: "Registration opens", fr: "Ouverture des inscriptions" }, v: { en: "15 May 2027", fr: "15 mai 2027" } },
